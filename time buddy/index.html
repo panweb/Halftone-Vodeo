@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time-buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- City Selector (Hidden or styled specifically if needed, keeping for functionality) -->
+        <div class="controls">
+            <select id="city-select">
+                <!-- Options populated by JS -->
+            </select>
+        </div>
+
+        <!-- Clock Card -->
+        <div class="clock-card" id="clock-card">
+            <div class="card-content">
+                <!-- Left Column -->
+                <div class="card-left">
+                    <div class="tags-row">
+                        <div class="tag offset-tag" id="offset-tag">+0</div>
+                        <div class="tag timezone-tag" id="timezone-tag">UTC</div>
+                    </div>
+                    <h1 class="city-name" id="city-name">City Name</h1>
+                    <p class="location-sub" id="location-sub">Country, Region</p>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="card-right">
+                    <div class="icon-wrapper" id="weather-icon">
+                        <!-- SVG Icon will be injected here -->
+                    </div>
+                    <div class="time-display" id="time-display">00:00am</div>
+                    <div class="date-display" id="date-display">Mon, Jan 01</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

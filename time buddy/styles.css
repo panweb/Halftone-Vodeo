@@ -1,0 +1,146 @@
+:root {
+    --bg-color: #EEEEEE;
+    --card-bg: #FFFFFF;
+    --text-primary: #000000;
+    --text-secondary: #A8A8A8;
+    --tag-bg-black: #000000;
+    --tag-text-white: #FFFFFF;
+    --tag-bg-gray: #EFEFEF;
+    --font-family: 'Atkinson Hyperlegible', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: var(--text-primary);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Controls */
+.controls {
+    margin-bottom: 20px;
+}
+
+select {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: var(--font-family);
+    cursor: pointer;
+}
+
+/* Clock Card */
+.clock-card {
+    background-color: var(--card-bg);
+    width: 374px; /* Fixed width from design, or could be relative */
+    height: 111px;
+    border-radius: 8px;
+    padding: 18px 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: stretch;
+}
+
+.card-content {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+/* Left Column */
+.card-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.tags-row {
+    display: flex;
+    gap: 4px;
+}
+
+.tag {
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.0px; /* adjusted from 1.8px for better fit */
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.offset-tag {
+    background-color: var(--tag-bg-black);
+    color: var(--tag-text-white);
+}
+
+.timezone-tag {
+    background-color: var(--tag-bg-gray);
+    color: var(--text-primary);
+}
+
+.city-name {
+    font-size: 24px;
+    font-weight: 400; /* Regular */
+    white-space: nowrap;
+    margin-top: 4px; /* slight adjustment */
+}
+
+.location-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Right Column */
+.card-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.icon-wrapper {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-wrapper svg {
+    width: 100%;
+    height: 100%;
+}
+
+.time-display {
+    font-size: 24px;
+    font-weight: 400;
+    text-align: right;
+}
+
+.date-display {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: right;
+}

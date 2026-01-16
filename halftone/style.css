@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg-color: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #a7a7a7;
+    --border-color: #a7a7a7;
+    --track-color: #d9d9d9;
+    --thumb-color: #000000;
+    --font-family: 'Chivo Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    /* Row layout */
+    align-items: stretch;
+    padding: 34px;
+    gap: 34px;
+}
+
+/* Sidebar */
+.control-panel {
+    width: 240px;
+    flex-shrink: 0;
+    border: 1px dashed var(--border-color);
+    border-radius: 4px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.84px;
+}
+
+.label-row label {
+    color: var(--text-primary);
+}
+
+.label-row span {
+    color: var(--text-secondary);
+    text-align: right;
+    min-width: 37px;
+}
+
+/* Custom Slider Styling */
+.slider-container {
+    height: 6px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+/* Webkit Slider Track */
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: var(--track-color);
+    border-radius: 6px;
+    border: none;
+}
+
+/* Webkit Slider Thumb */
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 6px;
+    /* Matches track height as per design image? Or slightly larger? */
+    /* Screenshot shows a square/thumb handle? Actually, metadata said "dragabble" which was an SVG. 
+       Let's use a simple black square or circle. Standard design usually has a handle. 
+       The Figma design had a 6x6 pixel draggable. */
+    width: 6px;
+    border-radius: 0;
+    /* Square per "size-[6px]" or circle? Let's go square to match "modern/brutalist" vibe or circle. 
+                       Wait, metadata said rounded-[6px] for scale, draggable div was inside.
+                       Let's make it a 12px circle or square for usability, but visually it might be small. 
+                       I'll stick to a usable size but styled minimally. */
+    background: var(--thumb-color);
+    margin-top: 0;
+    /* Center it */
+}
+
+/* Firefox Styles */
+input[type=range]::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    background: var(--track-color);
+    border-radius: 6px;
+}
+
+input[type=range]::-moz-range-thumb {
+    height: 12px;
+    width: 12px;
+    background: var(--thumb-color);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Main Viewport */
+.viewport {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    /* Prevent flex overflow */
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 2px solid white;
+    /* Per verify plan, though could be unnecessary */
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+video,
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Cover container logic */
+}
+
+/* Helper to hide raw video but keep it playing */
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}

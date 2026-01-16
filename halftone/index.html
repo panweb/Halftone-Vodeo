@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halftone Filter Cam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Control Panel -->
+        <aside class="control-panel">
+            <div class="control-group">
+                <div class="label-row">
+                    <label>Threshold</label>
+                    <span id="val-threshold">1</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="threshold" min="0" max="2" step="0.1" value="1">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="label-row">
+                    <label>Min Dot Size</label>
+                    <span id="val-min-dot">1</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="min-dot" min="0" max="10" step="1" value="1">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="label-row">
+                    <label>Max Dot Size</label>
+                    <span id="val-max-dot">8</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="max-dot" min="1" max="20" step="1" value="8">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="label-row">
+                    <label>Step Size</label>
+                    <span id="val-step">10</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="step" min="4" max="20" step="1" value="10">
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Viewport -->
+        <main class="viewport">
+            <div class="video-container">
+                <video id="webcam" autoplay playsinline muted class="hidden"></video>
+                <canvas id="output"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
